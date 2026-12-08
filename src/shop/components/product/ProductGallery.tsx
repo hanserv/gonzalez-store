@@ -27,7 +27,7 @@ export const ProductGallery = ({images, alt}: ProductGalleryProps) => {
 	return (
 		<div className='flex flex-col gap-3 lg:flex-row lg:items-start'>
 			{images.length > 1 && (
-				<div className='order-2 flex gap-2 overflow-x-auto pb-1 lg:order-1 lg:flex-col lg:overflow-visible lg:pb-0'>
+				<div className='order-2 grid grid-cols-5 gap-2 pb-1 sm:max-w-[420px] md:grid-cols-7 md:max-w-[560px] lg:order-1 lg:flex lg:flex-col lg:pb-0'>
 					{images.map((image, index) => {
 						const isActive = index === selectedIndex;
 
@@ -46,7 +46,7 @@ export const ProductGallery = ({images, alt}: ProductGalleryProps) => {
 								aria-label={`Ver imagen ${index + 1}`}
 								aria-pressed={isActive}
 								className={cn(
-									'h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-[#F1F3F5] p-0.5 lg:h-[64px] lg:w-[64px] lg:rounded-xl lg:p-1',
+									'aspect-square w-full shrink-0 overflow-hidden rounded-lg bg-[#F1F3F5] p-0.5 lg:h-[64px] lg:w-[64px] lg:rounded-xl lg:p-1',
 									isActive ? 'ring-2 ring-[#111418]' : 'ring-1 ring-[#E5E7EB]',
 								)}
 							>
