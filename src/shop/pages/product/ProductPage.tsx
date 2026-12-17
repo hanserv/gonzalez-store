@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {Link, useParams} from 'react-router';
-import {ArrowLeft, ShoppingBag, ShoppingCart, ShieldCheck, Truck} from 'lucide-react';
+import {ArrowLeft, ShoppingBag, ShoppingCart, ShieldCheck} from 'lucide-react';
 import {toast} from 'sonner';
 import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
@@ -11,6 +11,7 @@ import {useCartStore} from '@/shop/stores/cart.store';
 import {ProductGallery} from '@/shop/components/product/ProductGallery';
 import {SiblingVariants} from '@/shop/components/product/SiblingVariants';
 import {SizeSelector} from '@/shop/components/product/SizeSelector';
+import {DeliveryMethodsDialog} from '@/shop/components/product/DeliveryMethodsDialog';
 
 const ProductSkeleton = () => (
 	<section className='min-h-svh bg-[#F7F8FA] px-4 pt-24 pb-16 sm:px-6 lg:px-10'>
@@ -230,17 +231,7 @@ export const ProductPage = () => {
 								</Button>
 
 								<div className='grid grid-cols-2 gap-2'>
-									<div className='flex items-center gap-2 rounded-2xl bg-[#F7F8FA] px-3 py-2'>
-										<Truck className='size-4 text-[#6B7280]' />
-										<div className='flex flex-col'>
-											<span className='text-xs font-medium text-[#111418]'>
-												Envío disponible
-											</span>
-											<span className='text-[11px] text-[#6B7280]'>
-												Rápido y seguro
-											</span>
-										</div>
-									</div>
+									<DeliveryMethodsDialog />
 									<div className='flex items-center gap-2 rounded-2xl bg-[#F7F8FA] px-3 py-2'>
 										<ShieldCheck className='size-4 text-[#6B7280]' />
 										<div className='flex flex-col'>
