@@ -22,6 +22,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -46,6 +47,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -75,6 +77,7 @@ export type Database = {
           product_id: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -115,6 +118,7 @@ export type Database = {
           viewed_on: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           product_id: string
           viewed_on: string
@@ -144,6 +148,7 @@ export type Database = {
           is_popular: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           category_id: string
@@ -186,6 +191,7 @@ export type Database = {
           province_id: number
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -227,6 +233,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           id?: never
           lat: number
@@ -243,6 +250,80 @@ export type Database = {
         }
         Relationships: []
       }
+      review_blocked_terms: {
+        Row: {
+          created_at: string
+          id: string
+          term: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          term: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          term?: string
+        }
+        Relationships: []
+      }
+      review_clients: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          review_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          review_id?: string | null
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          review_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_clients_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "reviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          author_name: string
+          comment: string | null
+          created_at: string
+          id: string
+          rating: number
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating: number
+        }
+        Update: {
+          author_name?: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          rating?: number
+        }
+        Relationships: []
+      }
       variant_images: {
         Row: {
           created_at: string
@@ -251,6 +332,7 @@ export type Database = {
           path: string
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -283,6 +365,7 @@ export type Database = {
           stock: number
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -318,12 +401,13 @@ export type Database = {
           slug: string | null
           total_sales: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
       get_dashboard_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_variants: number
           inactive_variants: number
@@ -331,6 +415,18 @@ export type Database = {
           sold_out_variants: number
           total_categories: number
           total_products: number
+        }[]
+      }
+      get_review_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          average_rating: number
+          count_1: number
+          count_2: number
+          count_3: number
+          count_4: number
+          count_5: number
+          review_count: number
         }[]
       }
       get_top_viewed_products: {
@@ -344,6 +440,23 @@ export type Database = {
       record_product_view: {
         Args: { p_variant_id: string }
         Returns: undefined
+      }
+      review_contains_link: { Args: { p_text: string }; Returns: boolean }
+      review_has_blocked_term: { Args: { p_text: string }; Returns: boolean }
+      review_join_letters: { Args: { p_text: string }; Returns: string }
+      review_normalize: {
+        Args: { p_collapse?: boolean; p_text: string }
+        Returns: string
+      }
+      submit_review: {
+        Args: {
+          p_author_name: string
+          p_client_id?: string
+          p_comment?: string
+          p_rating: number
+          p_website?: string
+        }
+        Returns: string
       }
     }
     Enums: {
