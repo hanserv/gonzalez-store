@@ -24,6 +24,9 @@ import {AdminBrandsPage} from './admin/pages/brands/AdminBrandsPage';
 import {CreateBrandPage} from './admin/pages/brands/CreateBrandPage';
 import {EditBrandPage} from './admin/pages/brands/EditBrandPage';
 import {AdminProvinceSalesPage} from './admin/pages/province-sales/AdminProvinceSalesPage';
+import {AdminDeliveriesPage} from './admin/pages/deliveries/AdminDeliveriesPage';
+import {CreateDeliveryPage} from './admin/pages/deliveries/CreateDeliveryPage';
+import {EditDeliveryPage} from './admin/pages/deliveries/EditDeliveryPage';
 
 // eslint-disable-next-line react-refresh/only-export-components
 const AuthLayout = lazy(() => import('./auth/layouts/AuthLayout'));
@@ -123,6 +126,18 @@ export const appRouter = createBrowserRouter([
 			{
 				path: 'categories/new',
 				element: <CreateCategoryPage />,
+			},
+			{
+				path: 'deliveries',
+				element: <AdminDeliveriesPage />,
+			},
+			{
+				path: 'deliveries/new',
+				element: <CreateDeliveryPage />,
+			},
+			{
+				path: 'deliveries/:id',
+				element: <EditDeliveryPage />,
 			},
 			{
 				path: 'sales',

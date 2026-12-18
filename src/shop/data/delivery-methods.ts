@@ -7,13 +7,6 @@ export type DeliveryMethod = {
 	image: string;
 };
 
-export type DeliveryPerson = {
-	id: string;
-	name: string;
-	code: string;
-	image: string;
-};
-
 export const deliveryImages = {
 	banner: '/delivery/metodos-de-envio.webp',
 	map: '/delivery/map.webp',
@@ -58,14 +51,5 @@ export const deliveryMethods: DeliveryMethod[] = [
 			'Atención personalizada',
 		],
 		image: '/delivery/mayor-comodidad.webp',
-	},
-];
-
-export const deliveryPeople: DeliveryPerson[] = [
-	{
-		id: 'samuel-gonzalez',
-		name: 'Samuel Gonzalez',
-		code: 'GZ-M01',
-		image: '/delivery/gz-m01.webp',
 	},
 ];
