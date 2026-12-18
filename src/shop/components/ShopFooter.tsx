@@ -70,10 +70,16 @@ export const ShopFooter = () => {
 				</div>
 
 				{/* Bottom bar */}
-				<div className='mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row'>
+				<div className='mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row'>
 					<p>
 						© {CURRENT_YEAR} Gonzalez Peña. Todos los derechos reservados.
 					</p>
+					<Link
+						to='/privacy'
+						className='text-white/60 transition-colors hover:text-white'
+					>
+						Política de privacidad
+					</Link>
 				</div>
 			</div>
 		</footer>
