@@ -8,8 +8,13 @@ import {
 	DialogTrigger,
 } from '@/components/ui/dialog';
 import {DeliveryMethodCard} from '@/shop/components/product/DeliveryMethodCard';
+import {DeliveryPersonCard} from '@/shop/components/product/DeliveryPersonCard';
 import {Reveal} from '@/shop/components/Reveal';
-import {deliveryImages, deliveryMethods} from '@/shop/data/delivery-methods';
+import {
+	deliveryImages,
+	deliveryMethods,
+	deliveryPeople,
+} from '@/shop/data/delivery-methods';
 
 export const DeliveryMethodsDialog = () => {
 	return (
@@ -110,6 +115,34 @@ export const DeliveryMethodsDialog = () => {
 									</Reveal>
 								))}
 							</div>
+
+							<section className='mt-6 rounded-2xl border border-[#E5E7EB] bg-gray-50 px-4 py-8 md:mt-8 md:px-6 md:py-10'>
+								<Reveal>
+									<h2 className='text-center text-2xl font-bold text-[#111418] md:text-3xl'>
+										Conoce a quien te entrega
+									</h2>
+									<div
+										aria-hidden='true'
+										className='mx-auto mt-4 h-[3px] w-12 bg-gonzalez-red'
+									/>
+									<p className='mx-auto mt-4 max-w-xl text-center text-sm leading-[1.6] text-[#6B7280] md:text-base'>
+										Las personas que hacen posible que tu pedido
+										llegue seguro.
+									</p>
+								</Reveal>
+
+								<div className='mt-6 flex flex-wrap justify-center gap-4'>
+									{deliveryPeople.map((person, index) => (
+										<Reveal
+											key={person.id}
+											delay={index * 100}
+											className='w-full max-w-[220px] md:max-w-[240px]'
+										>
+											<DeliveryPersonCard person={person} />
+										</Reveal>
+									))}
+								</div>
+							</section>
 						</div>
 					</div>
 				</div>
