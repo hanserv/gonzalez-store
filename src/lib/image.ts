@@ -6,19 +6,20 @@ export type ImageValidationError = 'invalid_type' | 'too_large';
 
 export const getImageValidationError = (
 	file: File,
+	maxBytes = MAX_IMAGE_BYTES,
 ): ImageValidationError | null => {
 	if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) return 'invalid_type';
-	if (file.size > MAX_IMAGE_BYTES) return 'too_large';
+	if (file.size > maxBytes) return 'too_large';
 
 	return null;
 };
 
-export const compressImageToWebp = async (file: File): Promise<Blob> => {
+export const compressImageToWebp = async (
+	file: File,
+	maxSide = MAX_IMAGE_SIDE,
+): Promise<Blob> => {
 	const bitmap = await createImageBitmap(file);
-	const scale = Math.min(
-		1,
-		MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height),
-	);
+	const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
 
 	const canvas = document.createElement('canvas');
 	canvas.width = Math.max(1, Math.round(bitmap.width * scale));

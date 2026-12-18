@@ -64,6 +64,37 @@ export type Database = {
         }
         Relationships: []
       }
+      deliveries: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          image_path: string
+          is_active: boolean
+          name: string
+          shipments_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          code?: string
+          created_at?: string
+          id?: string
+          image_path: string
+          is_active?: boolean
+          name: string
+          shipments_count?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          image_path?: string
+          is_active?: boolean
+          name?: string
+          shipments_count?: number
+        }
+        Relationships: []
+      }
       product_variants: {
         Row: {
           created_at: string
@@ -437,9 +468,14 @@ export type Database = {
           views: number
         }[]
       }
+      next_delivery_code: { Args: Record<PropertyKey, never>; Returns: string }
       record_product_view: {
         Args: { p_variant_id: string }
         Returns: undefined
+      }
+      register_delivery_shipment: {
+        Args: { p_delivery_id: string }
+        Returns: number
       }
       review_contains_link: { Args: { p_text: string }; Returns: boolean }
       review_has_blocked_term: { Args: { p_text: string }; Returns: boolean }
