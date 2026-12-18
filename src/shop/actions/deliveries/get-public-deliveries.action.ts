@@ -7,7 +7,7 @@ export const getPublicDeliveriesAction = async (): Promise<
 > => {
 	const {data, error} = await supabase
 		.from('deliveries')
-		.select('id, code, name, image_path, is_active')
+		.select('id, code, name, image_path, is_active, shipments_count')
 		.order('is_active', {ascending: false})
 		.order('created_at', {ascending: true});
 

@@ -15,4 +15,5 @@ export const mapPublicDelivery = (
 		.from(DELIVERY_IMAGES_BUCKET)
 		.getPublicUrl(row.image_path).data.publicUrl,
 	isActive: row.is_active,
+	shipmentsCount: row.shipments_count,
 });

@@ -47,6 +47,13 @@ export const DeliveryPersonCard = ({person}: DeliveryPersonCardProps) => {
 						{person.code}
 					</span>
 				</div>
+				{person.shipmentsCount > 0 && (
+					<p className='mt-1.5 text-[11px] text-[#6B7280] md:text-xs'>
+						{person.shipmentsCount === 1
+							? '1 envío realizado'
+							: `${person.shipmentsCount} envíos realizados`}
+					</p>
+				)}
 			</div>
 		</article>
 	);
