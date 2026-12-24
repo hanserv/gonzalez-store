@@ -1,5 +1,6 @@
 import {CollectionSection} from '@/shop/components/collection/CollectionSection';
 import {HeroSection} from '@/shop/components/HeroSection';
+import {HowToBuyButton} from '@/shop/components/how-to-buy/HowToBuyButton';
 import {ReviewsSection} from '@/shop/components/reviews/ReviewsSection';
 import {ProvinceSalesSection} from '@/shop/components/sales-map/ProvinceSalesSection';
 
@@ -22,6 +23,7 @@ export const HomePage = () => {
 				</div>
 			</section>
 			<ReviewsSection />
+			<HowToBuyButton />
 		</>
 	);
 };
