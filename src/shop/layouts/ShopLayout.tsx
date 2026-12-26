@@ -2,7 +2,6 @@ import {Outlet, ScrollRestoration, useLocation} from 'react-router';
 import {ShopHeader} from '../components/ShopHeader';
 import {ShopFooter} from '../components/ShopFooter';
 import {CartSheet} from '../components/cart/CartSheet';
-import {SnowLayer} from '../snow/SnowLayer';
 
 export const ShopLayout = () => {
 	const {pathname} = useLocation();
@@ -19,7 +18,6 @@ export const ShopLayout = () => {
 			/>
 			<Outlet />
 			<CartSheet />
-			<SnowLayer />
 			{showFooter && <ShopFooter />}
 		</>
 	);
