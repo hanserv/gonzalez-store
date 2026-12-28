@@ -46,7 +46,7 @@ export const ShopFooter = () => {
 					{SOCIAL_LINKS.length > 0 && (
 						<div>
 							<h2 className={columnTitleClassName}>Síguenos</h2>
-							<ul className='mt-4 flex items-center gap-3'>
+							<ul className='mt-4 flex flex-wrap items-center gap-3'>
 								{SOCIAL_LINKS.map(({name, href}) => {
 									const Icon = SOCIAL_ICONS[name];
 
