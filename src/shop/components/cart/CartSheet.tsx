@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Loader2, MessageCircle} from 'lucide-react';
 import {toast} from 'sonner';
 import {Button} from '@/components/ui/button';
@@ -10,11 +10,16 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from '@/components/ui/sheet';
+import {
+	deliveryOptions,
+	type DeliveryOptionId,
+} from '@/shop/data/checkout-options';
 import {useCartValidation} from '@/shop/hooks/cart/useCartValidation';
 import {
 	buildCartLineId,
 	buildCartUpdateMessage,
 	buildWhatsAppCartUrl,
+	isWhatsAppConfigured,
 } from '@/shop/lib/cart';
 import {formatCurrency} from '@/shop/lib/format';
 import {
@@ -25,6 +30,8 @@ import {
 } from '@/shop/stores/cart.store';
 import {CartEmptyState} from './CartEmptyState';
 import {CartLineItem} from './CartLineItem';
+import {CheckoutOptionGroup} from './CheckoutOptionGroup';
+import {PaymentInfoNotice} from './PaymentInfoNotice';
 
 export const CartSheet = () => {
 	const items = useCartStore((state) => state.items);
@@ -37,6 +44,10 @@ export const CartSheet = () => {
 	const count = useCartStore(selectCartCount);
 	const subtotal = useCartStore(selectCartSubtotal);
 	const savings = useCartStore(selectCartSavings);
+	const [deliverySelection, setDeliverySelection] =
+		useState<DeliveryOptionId | null>(null);
+	const [deliveryError, setDeliveryError] = useState<string | null>(null);
+	const deliveryGroupRef = useRef<HTMLFieldSetElement>(null);
 
 	const {data, isFetching, isError} = useCartValidation(isOpen);
 
@@ -49,7 +60,30 @@ export const CartSheet = () => {
 		if (message) toast.info(message);
 	}, [data, reconcileItems]);
 
-	const whatsappUrl = buildWhatsAppCartUrl(items);
+	const focusFirstOption = (fieldset: HTMLFieldSetElement | null) => {
+		const firstOption = fieldset?.querySelector<HTMLInputElement>(
+			'input[type="radio"]',
+		);
+
+		firstOption?.focus();
+		firstOption?.scrollIntoView({block: 'nearest'});
+	};
+
+	const handleCheckout = () => {
+		if (!deliverySelection) {
+			setDeliveryError('Selecciona un método de entrega.');
+			focusFirstOption(deliveryGroupRef.current);
+			return;
+		}
+
+		setDeliveryError(null);
+
+		const whatsappUrl = buildWhatsAppCartUrl(items, deliverySelection);
+
+		if (!whatsappUrl) return;
+
+		window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+	};
 
 	return (
 		<Sheet open={isOpen} onOpenChange={setCartOpen}>
@@ -84,6 +118,23 @@ export const CartSheet = () => {
 								/>
 							))}
 						</ul>
+
+						<div className='mt-5 flex flex-col gap-5 border-t border-neutral-100 pt-5'>
+							<CheckoutOptionGroup
+								ref={deliveryGroupRef}
+								name='delivery-method'
+								legend='Método de entrega'
+								options={deliveryOptions}
+								value={deliverySelection}
+								error={deliveryError}
+								onChange={(value) => {
+									setDeliverySelection(value);
+									setDeliveryError(null);
+								}}
+							/>
+
+							<PaymentInfoNotice />
+						</div>
 					</div>
 				)}
 
@@ -106,11 +157,8 @@ export const CartSheet = () => {
 						<Button
 							type='button'
 							className='mt-1 h-11 w-full rounded-full bg-neutral-900 text-white hover:bg-neutral-800'
-							disabled={!whatsappUrl || isFetching}
-							onClick={() => {
-								if (!whatsappUrl) return;
-								window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-							}}
+							disabled={!isWhatsAppConfigured || isFetching}
+							onClick={handleCheckout}
 						>
 							{isFetching ? (
 								<Loader2 className='animate-spin' />
@@ -120,7 +168,7 @@ export const CartSheet = () => {
 							{isFetching ? 'Actualizando...' : 'Finalizar por WhatsApp'}
 						</Button>
 
-						{!whatsappUrl && (
+						{!isWhatsAppConfigured && (
 							<p className='text-center text-xs text-neutral-500'>
 								Falta configurar el número de WhatsApp de la tienda.
 							</p>

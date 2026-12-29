@@ -1,4 +1,5 @@
 import {useCallback, useState} from 'react';
+import {HeroCtaLine} from '@/shop/components/HeroCtaLine';
 import {RotatingText} from '@/shop/components/RotatingText';
 import {useMediaQuery} from '@/shop/hooks/useMediaQuery';
 import {getRevealDelayMs} from '@/shop/lib/rotating-text';
@@ -47,10 +48,11 @@ export const HeroSection = () => {
 					</div>
 					<div
 						className={cn(
-							'mt-3 h-1 w-12 bg-gonzalez-red transition-opacity duration-300 lg:mt-4',
+							'mt-3 hidden h-1 w-12 bg-gonzalez-red transition-opacity duration-300 sm:block lg:mt-4',
 							rightStarted ? 'opacity-100' : 'opacity-0',
 						)}
 					/>
+					<HeroCtaLine />
 				</div>
 			</div>
 

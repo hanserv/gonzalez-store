@@ -1,3 +1,8 @@
+import {
+	deliveryOptions,
+	getCheckoutOptionLabel,
+	type DeliveryOptionId,
+} from '@/shop/data/checkout-options';
 import type {
 	CartItem,
 	CartReconcileResult,
@@ -49,13 +54,19 @@ const buildCartLineMessage = (item: CartItem, index: number) => {
 	return lines.filter(Boolean).join('\n');
 };
 
-export const buildWhatsAppCartUrl = (items: CartItem[]): string | null => {
+export const isWhatsAppConfigured = Boolean(whatsappNumber);
+
+export const buildWhatsAppCartUrl = (
+	items: CartItem[],
+	deliveryMethod: DeliveryOptionId,
+): string | null => {
 	if (!whatsappNumber || items.length === 0) return null;
 
 	const subtotal = items.reduce(
 		(total, item) => total + item.finalPrice * item.quantity,
 		0,
 	);
+	const needsConversation = deliveryMethod === 'unsure';
 	const message = [
 		'Hola Gonzalez Peña, quiero hacer este pedido:',
 		'',
@@ -64,6 +75,14 @@ export const buildWhatsAppCartUrl = (items: CartItem[]): string | null => {
 			'',
 		]),
 		`Subtotal: ${formatCurrency(subtotal)}`,
+		'',
+		`Método de entrega: ${getCheckoutOptionLabel(deliveryOptions, deliveryMethod)}`,
+		...(needsConversation
+			? [
+					'',
+					'Quiero conversar para elegir la opción que más me convenga.',
+				]
+			: []),
 	].join('\n');
 
 	return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;

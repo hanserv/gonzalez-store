@@ -8,7 +8,12 @@ import {cn} from '@/lib/utils';
 
 const MAX_VISIBLE_SWATCHES = 6;
 
-export const ProductCard = ({item}: {item: ShopCatalogItem}) => {
+interface ProductCardProps {
+	item: ShopCatalogItem;
+	compact?: boolean;
+}
+
+export const ProductCard = ({item, compact = false}: ProductCardProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const hasPreloaded = useRef(false);
 
@@ -67,7 +72,13 @@ export const ProductCard = ({item}: {item: ShopCatalogItem}) => {
 
 				<CardDivider />
 
-				<div className='flex items-end justify-between gap-3 p-4'>
+				<div
+					className={cn(
+						'flex items-end justify-between gap-3 p-4',
+						compact &&
+							'max-sm:flex-col max-sm:items-stretch max-sm:gap-2 max-sm:p-3',
+					)}
+				>
 					<div className='min-w-0'>
 						{item.brandName && (
 							<p className='text-[11px] font-semibold tracking-wider text-neutral-500 uppercase'>
@@ -90,8 +101,18 @@ export const ProductCard = ({item}: {item: ShopCatalogItem}) => {
 						)}
 					</div>
 
-					<div className='shrink-0 text-right'>
-						<p className='text-xl font-bold text-neutral-900'>
+					<div
+						className={cn(
+							'shrink-0 text-right',
+							compact && 'max-sm:text-left',
+						)}
+					>
+						<p
+							className={cn(
+								'text-xl font-bold text-neutral-900',
+								compact && 'max-sm:text-base',
+							)}
+						>
 							{formatCurrency(displayedVariant.finalPrice)}
 						</p>
 						{hasDiscount && (
