@@ -25,7 +25,10 @@ const ProvinceSalesBreakdownDialog = ({
 }: {
 	provinces: ProvinceSales[];
 }) => {
-	const totalGeneral = provinces.reduce(
+	const visibleProvinces = provinces.filter(
+		(province) => province.totalSales > 0,
+	);
+	const totalGeneral = visibleProvinces.reduce(
 		(sum, province) => sum + province.totalSales,
 		0,
 	);
@@ -56,9 +59,9 @@ const ProvinceSalesBreakdownDialog = ({
 						</span>
 					</div>
 
-					{provinces.length === 0 ? (
+					{visibleProvinces.length === 0 ? (
 						<p className='px-3 py-4 text-sm text-muted-foreground'>
-							Aún no hay provincias registradas.
+							Aún no hay ventas registradas.
 						</p>
 					) : (
 						<>
@@ -67,7 +70,7 @@ const ProvinceSalesBreakdownDialog = ({
 								<span>Ventas</span>
 							</div>
 							<div className='space-y-2'>
-								{provinces.map((province) => (
+								{visibleProvinces.map((province) => (
 									<div
 										key={province.id}
 										className='flex items-center justify-between gap-4 rounded-xl border border-gray-200 px-3 py-2.5'
