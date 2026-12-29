@@ -8,8 +8,14 @@ import type {ShopCatalogItem} from '@/shop/interfaces/catalog.interface';
 import {formatCurrency} from '@/shop/lib/format';
 import {ProductCard} from '@/shop/components/catalog/ProductCard';
 import {ProductCardSkeleton} from '@/shop/components/catalog/ProductCardSkeleton';
+import {CatalogColumnsToggle} from '@/shop/components/catalog/CatalogColumnsToggle';
 import {CatalogFiltersSheet} from '@/shop/components/catalog/CatalogFiltersSheet';
 import {FilterChip} from '@/shop/components/catalog/FilterChip';
+import {
+	readCatalogColumns,
+	saveCatalogColumns,
+	type CatalogColumns,
+} from '@/shop/components/catalog/catalog-columns';
 import {
 	CATALOG_SORT_OPTIONS,
 	EMPTY_CATALOG_FILTERS,
@@ -17,7 +23,10 @@ import {
 	type CatalogSortValue,
 } from '@/shop/components/catalog/catalog-filters';
 
-const CARD_COLUMNS = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+const CARD_COLUMNS: Record<CatalogColumns, string> = {
+	1: 'grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4',
+	2: 'grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4',
+};
 const SKELETON_CARDS = 8;
 const PRICE_STEP = 500;
 
@@ -81,6 +90,7 @@ export const StorePage = () => {
 	const [filters, setFilters] = useState<CatalogFilterValues>(
 		EMPTY_CATALOG_FILTERS,
 	);
+	const [columns, setColumns] = useState<CatalogColumns>(readCatalogColumns);
 
 	const brandNames = useMemo(
 		() => new Map(brands.map((brand) => [brand.id, brand.name])),
@@ -194,10 +204,15 @@ export const StorePage = () => {
 
 	const clearFilters = () => setFilters(EMPTY_CATALOG_FILTERS);
 
+	const updateColumns = (next: CatalogColumns) => {
+		setColumns(next);
+		saveCatalogColumns(next);
+	};
+
 	return (
 		<section className='min-h-svh bg-gray-50 pt-28 pb-16'>
 			<div className='mx-auto max-w-6xl px-6'>
-				<header className='mb-6 flex items-end justify-between gap-4'>
+				<header className='mb-6 flex flex-wrap items-end justify-between gap-3'>
 					<div>
 						<h1 className='text-3xl font-bold font-cinzel text-neutral-950 md:text-4xl'>
 							tienda
@@ -205,15 +220,21 @@ export const StorePage = () => {
 						<div className='mt-2 h-1 w-12 bg-gonzalez-red' />
 					</div>
 
-					<CatalogFiltersSheet
-						filters={filters}
-						brands={brands}
-						categories={categories}
-						priceBounds={priceBounds}
-						activeCount={activeFilters.length}
-						onChange={updateFilters}
-						onClear={clearFilters}
-					/>
+					<div className='flex items-center gap-2'>
+						<CatalogColumnsToggle
+							value={columns}
+							onChange={updateColumns}
+						/>
+						<CatalogFiltersSheet
+							filters={filters}
+							brands={brands}
+							categories={categories}
+							priceBounds={priceBounds}
+							activeCount={activeFilters.length}
+							onChange={updateFilters}
+							onClear={clearFilters}
+						/>
+					</div>
 				</header>
 
 				{activeFilters.length > 0 && (
@@ -238,9 +259,12 @@ export const StorePage = () => {
 				)}
 
 				{isLoading && (
-					<div className={CARD_COLUMNS}>
+					<div className={CARD_COLUMNS[columns]}>
 						{Array.from({length: SKELETON_CARDS}).map((_, index) => (
-							<ProductCardSkeleton key={index} />
+							<ProductCardSkeleton
+								key={index}
+								compact={columns === 2}
+							/>
 						))}
 					</div>
 				)}
@@ -272,9 +296,13 @@ export const StorePage = () => {
 				)}
 
 				{!isLoading && !isError && visibleProducts.length > 0 && (
-					<div className={CARD_COLUMNS}>
+					<div className={CARD_COLUMNS[columns]}>
 						{visibleProducts.map((product) => (
-							<ProductCard key={product.id} item={product} />
+							<ProductCard
+								key={product.id}
+								item={product}
+								compact={columns === 2}
+							/>
 						))}
 					</div>
 				)}
