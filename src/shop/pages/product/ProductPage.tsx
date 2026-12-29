@@ -1,6 +1,12 @@
 import {useState} from 'react';
 import {Link, useParams} from 'react-router';
-import {ArrowLeft, ShoppingBag, ShoppingCart, ShieldCheck} from 'lucide-react';
+import {
+	ArrowLeft,
+	BadgeCheck,
+	ShoppingBag,
+	ShoppingCart,
+	ShieldCheck,
+} from 'lucide-react';
 import {toast} from 'sonner';
 import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
@@ -244,6 +250,11 @@ export const ProductPage = () => {
 										</div>
 									</div>
 								</div>
+
+								<p className='flex items-center justify-center gap-1.5 text-xs text-[#6B7280]'>
+									<BadgeCheck className='size-4 text-gonzalez-golden' />
+									Producto 100% original
+								</p>
 							</div>
 						</div>
 					</div>

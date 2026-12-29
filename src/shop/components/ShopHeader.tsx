@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {Link, NavLink} from 'react-router';
+import {Link, NavLink, useLocation} from 'react-router';
 import {Menu, ShoppingCart, UserCog, X} from 'lucide-react';
 import {Button, buttonVariants} from '@/components/ui/button';
 import {CustomLogo} from '@/components/custom/CustomLogo';
@@ -88,6 +88,7 @@ export const ShopHeader = ({
 	const [isOpen, setIsOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [isHovered, setIsHovered] = useState(false);
+	const {pathname} = useLocation();
 	const isAuthenticated = useAuthStore((s) => s.status === 'authenticated');
 	const cartCount = useCartStore(selectCartCount);
 	const openCart = useCartStore((state) => state.openCart);
@@ -105,10 +106,11 @@ export const ShopHeader = ({
 		window.addEventListener('scroll', handleScroll, {passive: true});
 
 		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
+	}, [pathname]);
 
 	// Solid while at the top, see through while scrolling, solid again on hover
-	// or with the mobile menu open
+	// with a mouse or with the mobile menu open. Touch pointers are ignored
+	// because mobile browsers fire synthetic mouse events that never leave.
 	const isSeeThrough = isScrolled && !isHovered && !isOpen;
 
 	const closeMenu = () => setIsOpen(false);
@@ -127,8 +129,12 @@ export const ShopHeader = ({
 		>
 			<div
 				className='relative mx-auto max-w-5xl'
-				onMouseEnter={() => setIsHovered(true)}
-				onMouseLeave={() => setIsHovered(false)}
+				onPointerEnter={(event) => {
+					if (event.pointerType === 'mouse') setIsHovered(true);
+				}}
+				onPointerLeave={(event) => {
+					if (event.pointerType === 'mouse') setIsHovered(false);
+				}}
 			>
 				<div
 					className={cn(
