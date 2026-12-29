@@ -19,7 +19,7 @@ export const ShopLayout = () => {
 			/>
 			<Outlet />
 			<CartSheet />
-			<SnowLayer />
+			{pathname === '/' && <SnowLayer />}
 			{showFooter && <ShopFooter />}
 		</>
 	);
